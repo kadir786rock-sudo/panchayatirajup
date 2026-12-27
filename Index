@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UP Panchayat Raj Vibhag - Karamchari Sangh Portal</title>
+    <style>
+        :root {
+            --primary: #1a5632; /* Official Green theme */
+            --primary-light: #2d7a4c;
+            --accent: #f39c12;
+            --bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --border: #d1d5db;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 40px;
+        }
+
+        /* Header Styling */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-bottom: 4px solid var(--accent);
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        /* Card Styling */
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 8px;
+        }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #4b5563;
+        }
+
+        .form-group input, .form-group select {
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+        }
+
+        /* Buttons */
+        .btn-group {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: #6b7280;
+            color: white;
+        }
+
+        .btn-edit {
+            background-color: var(--accent);
+            color: #fff;
+            padding: 6px 10px;
+            font-size: 0.8rem;
+        }
+
+        .btn-delete {
+            background-color: var(--danger);
+            color: white;
+            padding: 6px 10px;
+            font-size: 0.8rem;
+        }
+
+        .btn-export {
+            background-color: #2563eb;
+            color: white;
+            margin-left: auto;
+        }
+
+        /* Search & Stats Bar */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .search-box {
+            padding: 10px;
+            width: 100%;
+            max-width: 350px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+        }
+
+        .badge-count {
+            background: #e6f4ea;
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Table */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f9fafb;
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .btn-export {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>उत्तर प्रदेश पंचायती राज विभाग कर्मचारी संघ</h1>
+    <p>Karamchari Jankari & Record Management Portal</p>
+</header>
+
+<div class="container">
+    <!-- Form Section -->
+    <div class="card">
+        <h2 id="formTitle">Naya Karamchari Jodein (Add New Employee)</h2>
+        <form id="empForm">
+            <input type="hidden" id="editIndex" value="-1">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="empId">Karamchari ID / HRMS Code *</label>
+                    <input type="text" id="empId" placeholder="Ex: UPPR-1024" required>
+                </div>
+                <div class="form-group">
+                    <label for="empName">Karamchari ka Naam *</label>
+                    <input type="text" id="empName" placeholder="Poora naam likhein" required>
+                </div>
+                <div class="form-group">
+                    <label for="fatherName">Pita / Pati ka Naam</label>
+                    <input type="text" id="fatherName" placeholder="Pita/Pati ka naam">
+                </div>
+                <div class="form-group">
+                    <label for="designation">Pad ka Naam (Designation) *</label>
+                    <select id="designation" required>
+                        <option value="">-- Pad Chunein --</option>
+                        <option value="Gram Panchayat Adhikari">Gram Panchayat Adhikari</option>
+                        <option value="Gram Vikas Adhikari">Gram Vikas Adhikari</option>
+                        <option value="Safai Karmi">Safai Karmi</option>
+                        <option value="Panchayat Sahayak">Panchayat Sahayak</option>
+                        <option value="ADO Panchayat">ADO Panchayat</option>
+                        <option value="Kanishth Lipik (Clerk)">Kanishth Lipik (Clerk)</option>
+                        <option value="Varishth Sahayak">Varishth Sahayak</option>
+                        <option value="Annya (Other)">Annya (Other)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dob">Janm Tithi (Date of Birth) *</label>
+                    <input type="date" id="dob" required>
+                </div>
+                <div class="form-group">
+                    <label for="joiningDate">Joining Date *</label>
+                    <input type="date" id="joiningDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="district">Jila (District) *</label>
+                    <input type="text" id="district" placeholder="Ex: Jalaun / Lucknow" required>
+                </div>
+                <div class="form-group">
+                    <label for="block">Block / Gram Panchayat *</label>
+                    <input type="text" id="block" placeholder="Ex: Orai" required>
+                </div>
+                <div class="form-group">
+                    <label for="mobile">Mobile Number *</label>
+                    <input type="tel" id="mobile" pattern="[0-9]{10}" placeholder="10 digit mobile no." required>
+                </div>
+                <div class="form-group">
+                    <label for="sanghPost">Sangh me Pad (Optional)</label>
+                    <input type="text" id="sanghPost" placeholder="Ex: Sadasya / Adhyaksh / Mantri">
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn-primary" id="submitBtn">Save Karein</button>
+                <button type="button" class="btn-secondary" id="resetBtn" onclick="resetForm()">Clear Form</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Table Section -->
+    <div class="card">
+        <h2>Karamchari Suchi (Employee Directory)</h2>
+        <div class="toolbar">
+            <input type="text" id="searchInput" class="search-box" placeholder="Naam, ID, Pad ya Jila se search karein..." onkeyup="renderTable()">
+            <span class="badge-count" id="totalCount">Total Karamchari: 0</span>
+            <button class="btn-export" onclick="exportToCSV()">Excel (CSV) Download</button>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>ID</th>
+                        <th>Naam (Pita ka Naam)</th>
+                        <th>Pad ka Naam</th>
+                        <th>Sangh Pad</th>
+                        <th>DOB</th>
+                        <th>Joining Date</th>
+                        <th>Jila / Block</th>
+                        <th>Mobile</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="empTableBody">
+                    <!-- Dynamic Data -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // LocalStorage se data load karna
+    let employees = JSON.parse(localStorage.getItem('upPanchayatEmployees')) || [
+        {
+            empId: "UPPR-001",
+            empName: "Rajesh Kumar",
+            fatherName: "Ramesh Kumar",
+            designation: "Gram Panchayat Adhikari",
+            dob: "1988-05-15",
+            joiningDate: "2016-07-01",
+            district: "Jalaun",
+            block: "Orai",
+            mobile: "9876543210",
+            sanghPost: "Zila Mantri"
+        }
+    ];
+
+    const empForm = document.getElementById('empForm');
+    const formTitle = document.getElementById('formTitle');
+    const submitBtn = document.getElementById('submitBtn');
+    const editIndexInput = document.getElementById('editIndex');
+
+    // Data Save & Update Logic
+    empForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const empData = {
+            empId: document.getElementById('empId').value.trim(),
+            empName: document.getElementById('empName').value.trim(),
+            fatherName: document.getElementById('fatherName').value.trim(),
+            designation: document.getElementById('designation').value,
+            dob: document.getElementById('dob').value,
+            joiningDate: document.getElementById('joiningDate').value,
+            district: document.getElementById('district').value.trim(),
+            block: document.getElementById('block').value.trim(),
+            mobile: document.getElementById('mobile').value.trim(),
+            sanghPost: document.getElementById('sanghPost').value.trim() || "Sadasya"
+        };
+
+        const editIndex = parseInt(editIndexInput.value);
+
+        if (editIndex === -1) {
+            // Naya record add karein
+            employees.push(empData);
+        } else {
+            // Purana record update karein
+            employees[editIndex] = empData;
+        }
+
+        localStorage.setItem('upPanchayatEmployees', JSON.stringify(employees));
+        resetForm();
+        renderTable();
+    });
+
+    // Date format ko DD-MM-YYYY me badalne ke liye
+    function formatDate(dateStr) {
+        if (!dateStr) return '-';
+        const parts = dateStr.split('-');
+        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+    }
+
+    // Table render karna
+    function renderTable() {
+        const tbody = document.getElementById('empTableBody');
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        tbody.innerHTML = '';
+
+        let visibleCount = 0;
+
+        employees.forEach((emp, index) => {
+            const searchableText = `${emp.empId} ${emp.empName} ${emp.designation} ${emp.district} ${emp.block} ${emp.mobile}`.toLowerCase();
+            
+            if (searchableText.includes(searchTerm)) {
+                visibleCount++;
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${visibleCount}</td>
+                    <td><strong>${emp.empId}</strong></td>
+                    <td>${emp.empName}<br><small style="color:#666;">(${emp.fatherName || '-'})</small></td>
+                    <td>${emp.designation}</td>
+                    <td><span style="color:#1a5632; font-weight:600;">${emp.sanghPost}</span></td>
+                    <td>${formatDate(emp.dob)}</td>
+                    <td>${formatDate(emp.joiningDate)}</td>
+                    <td>${emp.district} / ${emp.block}</td>
+                    <td>${emp.mobile}</td>
+                    <td class="actions">
+                        <button class="btn-edit" onclick="editEmployee(${index})">Edit</button>
+                        <button class="btn-delete" onclick="deleteEmployee(${index})">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            }
+        });
+
+        document.getElementById('totalCount').innerText = `Total Karamchari: ${visibleCount}`;
+    }
+
+    // Record Edit karne ke liye form me data bharna
+    function editEmployee(index) {
+        const emp = employees[index];
+        document.getElementById('empId').value = emp.empId;
+        document.getElementById('empName').value = emp.empName;
+        document.getElementById('fatherName').value = emp.fatherName;
+        document.getElementById('designation').value = emp.designation;
+        document.getElementById('dob').value = emp.dob;
+        document.getElementById('joiningDate').value = emp.joiningDate;
+        document.getElementById('district').value = emp.district;
+        document.getElementById('block').value = emp.block;
+        document.getElementById('mobile').value = emp.mobile;
+        document.getElementById('sanghPost').value = emp.sanghPost;
+
+        editIndexInput.value = index;
+        formTitle.innerText = "Karamchari ki Jankari Update Karein";
+        submitBtn.innerText = "Update Karein";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Record Delete karna
+    function deleteEmployee(index) {
+        if (confirm("Kya aap sach me is karamchari ka record delete karna chahte hain?")) {
+            employees.splice(index, 1);
+            localStorage.setItem('upPanchayatEmployees', JSON.stringify(employees));
+            renderTable();
+        }
+    }
+
+    // Form reset karna
+    function resetForm() {
+        empForm.reset();
+        editIndexInput.value = "-1";
+        formTitle.innerText = "Naya Karamchari Jodein (Add New Employee)";
+        submitBtn.innerText = "Save Karein";
+    }
+
+    // Excel / CSV Export Function
+    function exportToCSV() {
+        if (employees.length === 0) {
+            alert("Export karne ke liye koi data nahi hai!");
+            return;
+        }
+        let csv = "Karamchari ID,Naam,Pita/Pati ka Naam,Pad ka Naam,Sangh Pad,DOB,Joining Date,Jila,Block,Mobile\n";
+        employees.forEach(emp => {
+            csv += `"${emp.empId}","${emp.empName}","${emp.fatherName}","${emp.designation}","${emp.sanghPost}","${emp.dob}","${emp.joiningDate}","${emp.district}","${emp.block}","${emp.mobile}"\n`;
+        });
+
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "UP_Panchayat_Raj_Karamchari_List.csv";
+        a.click();
+    }
+
+    // Page load par table dikhana
+    renderTable();
+</script>
+
+</body>
+</html>
